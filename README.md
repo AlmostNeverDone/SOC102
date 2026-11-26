@@ -125,45 +125,68 @@ Beyond identifying malicious activity, the project focuses on evidence-based cor
 
 <h2>Materials and Methods｜材料與方法</h2>
 
-[Environment]
-* TryHackMe SOC Simulator - Phishing Unfolding (SOC 模擬調查平台)</b>
-* Splunk Enterprise (安全事件與日誌調查平台)</b>
-* Analyst VM - Windows (SOC 分析師虛擬機)</b>
-* TryDetectThis (URL、網域與檔案威脅情報工具)</b>
-* Employee and Asset Inventory (員工與資產清單)</b>
-* Corporate Domain: tryhatme.com (公司網域)</b>
-* Alert Queue and Case Reporting Interface (警報佇列與案例報告介面)</b>
-
-</div>
+[Environment (環境)]
+* TryHackMe SOC Simulator - Phishing Unfolding<br/>
+  SOC 模擬調查平台<br/>
+* Splunk Enterprise<br/>
+  安全事件與日誌調查平台<br/>
+* Analyst VM - Windows<br/>
+  SOC 分析師虛擬機<br/>
+* TryDetectThis<br/>
+  URL、網域與檔案威脅情報工具<br/>
+* Employee and Asset Inventory<br/>
+  員工與資產清單<br/>
+* Corporate Domain: tryhatme.com<br/>
+  公司網域<br/>
+* Alert Queue and Case Reporting Interface<br/>
+  警報佇列與案例報告介面<br/>
+<br/>
 <br/>
 
-[Available Data Sources]
-* Email Logs - 104 events (電子郵件日誌)</b>
-* Sysmon Logs - 147 events (Sysmon 端點日誌)</b>
-* PowerShell Logs - 62 events (PowerShell 日誌)</b>
-* Log Time Range: 2026-11-12 11:05:53 - 11:46:02 UTC (日誌時間範圍)</b>
-* No firewall, DNS, or file server logs were available (無防火牆、DNS 或檔案伺服器日誌)</b>
-
-</div>
+[Available Data Sources (可用資料來源)]
+* Email Logs - 104 events<br/>
+  電子郵件日誌 - 104 筆<br/>
+* Sysmon Logs - 147 events<br/>
+  Sysmon 端點日誌 - 147 筆<br/>
+* PowerShell Logs - 62 events<br/>
+  PowerShell 日誌 - 62 筆<br/>
+* Log Time Range: 2026-11-12 11:05:53 - 11:46:02 UTC<br/>
+  日誌時間範圍：2026-11-12 11:05:53 - 11:46:02 UTC<br/>
+* No firewall, DNS, or file server logs were available<br/>
+  無防火牆、DNS 或檔案伺服器日誌<br/>
+<br/>
 <br/>
 
-[Investigation Activities]
-* Review SOC Documentation, Handover Notes, and Alert Triage Playbook (檢視 SOC 文件、交接紀錄與警報分類手冊)</b>
-* Review the Alert Queue and Separate Background Noise from Related Alerts (檢視警報佇列並區分背景雜訊與相關警報)</b>
-* Group Related Alerts into Investigation Cases by Attack Stage (依攻擊階段將相關警報整理為調查案例)</b>
-* Define the Log Time Range and Available Data Sources in Splunk (在 Splunk 中確認日誌時間範圍與可用資料來源)</b>
-* Trace the Phishing Email to Attachment Execution on the Endpoint (追蹤釣魚郵件至端點上的附件執行)</b>
-* Reconstruct Parent-Child Process Relationships of the Attacker Sessions (重建攻擊者工作階段的父子程序關係)</b>
-* Correlate Sysmon Events with PowerShell Module and Script Block Logs (關聯 Sysmon 事件與 PowerShell 模組及腳本區塊日誌)</b>
-* Identify and Correct Missed Events Caused by Inconsistent Field Formats (辨識並修正因欄位格式不一致而遺漏的事件)</b>
-* Perform Static Analysis of the Phishing Attachment in the Analyst VM (在 Analyst VM 中對釣魚附件進行靜態分析)</b>
-* Decode DNS Query Chunks and Reconstruct the Exfiltrated Archive (解碼 DNS 查詢片段並重建外洩的壓縮檔)</b>
-* Validate Indicators with TryDetectThis (使用 TryDetectThis 驗證入侵指標)</b>
-* Classify Alerts and Assess Escalation and Remediation Requirements (分類警報並評估升級與補救需求)</b>
-* Document Affected Entities, Timeline, Indicators, and Evidence Limitations (記錄受影響實體、時間軸、入侵指標與證據限制)</b>
-* Submit Case Reports and Close Investigated Alerts (提交案例報告並關閉已完成調查的警報)</b>
+[Investigation Activities (調查活動)]
+* Review SOC documentation, handover notes, and the alert triage playbook<br/>
+  檢視 SOC 文件、交接紀錄與警報分類手冊<br/>
+* Review the alert queue and separate background noise from related alerts<br/>
+  檢視警報佇列並區分背景雜訊與相關警報<br/>
+* Group related alerts into investigation cases by attack stage<br/>
+  依攻擊階段將相關警報整理為調查案例<br/>
+* Define the log time range and available data sources in Splunk<br/>
+  在 Splunk 中確認日誌時間範圍與可用資料來源<br/>
+* Trace the phishing email to attachment execution on the endpoint<br/>
+  追蹤釣魚郵件至端點上的附件執行<br/>
+* Reconstruct parent-child process relationships of the attacker sessions<br/>
+  重建攻擊者工作階段的父子程序關係<br/>
+* Correlate Sysmon events with PowerShell module and script block logs<br/>
+  關聯 Sysmon 事件與 PowerShell 模組及腳本區塊日誌<br/>
+* Identify and correct missed events caused by inconsistent field formats<br/>
+  辨識並修正因欄位格式不一致而遺漏的事件<br/>
+* Perform static analysis of the phishing attachment in the Analyst VM<br/>
+  在 Analyst VM 中對釣魚附件進行靜態分析<br/>
+* Decode DNS query chunks and reconstruct the exfiltrated archive<br/>
+  解碼 DNS 查詢片段並重建外洩的壓縮檔<br/>
+* Validate indicators with TryDetectThis<br/>
+  使用 TryDetectThis 驗證入侵指標<br/>
+* Classify alerts and assess escalation and remediation requirements<br/>
+  分類警報並評估升級與補救需求<br/>
+* Document affected entities, timeline, indicators, and evidence limitations<br/>
+  記錄受影響實體、時間軸、入侵指標與證據限制<br/>
+* Submit case reports and close investigated alerts<br/>
+  提交案例報告並關閉已完成調查的警報<br/>
 
-</div>
 <br/>
 
 ---------
@@ -176,7 +199,7 @@ Beyond identifying malicious activity, the project focuses on evidence-based cor
 <img src="https://i.imgur.com/noSlYpe.jpeg" height="80%" width="80%" alt="Initial SOC Alert Queue 1017-1000"/>
 <br />
 * 36 alerts, mostly Low-severity noise from broad rules.<br/>36 筆警報，多數為涵蓋範圍較廣的規則所產生的 Low 嚴重度雜訊<br/>
-* All High and Medium alerts came from win-3450 (CEO); Low alerts 1005 and 1020 were also included for their specific rule names.<br/>所有 High 與 Medium 警報皆來自 win-3450 (CEO)；Low 嚴重度的 1005 與 1020 因規則名稱具體而一併納入<br/>
+* All High and Medium alerts came from win-3450 (CEO); <br/>Low alerts 1005 and 1020 were also included for their specific rule names.<br/>所有 High 與 Medium 警報皆來自 win-3450 (CEO)；<br/>嚴重度 Low 的 1005 與 1020 因規則名稱具體而一併納入<br/>
 <br />
 <br />
 <b>Case A: Alert 1005 - Invoice-Themed Phishing Attachment<br/> (Case A：發票主題釣魚附件)</b><br/>
@@ -255,7 +278,7 @@ Beyond identifying malicious activity, the project focuses on evidence-based cor
 <b>Case B1-Host Discovery via Attacker PowerShell Session<br/> (攻擊者 PowerShell 工作階段之主機偵察)</b><br/>
 <img src="https://i.imgur.com/MWblfS8.jpeg" height="80%" width="80%" alt="Host Discovery via Attacker PowerShell Session"/>
 <br />
-* PID 9060 appeared 3 seconds after the reverse shell and ran a hands-on-keyboard discovery sequence before dropping PowerView.<br/>PID 9060 於反向 Shell 建立 3 秒後出現，執行人工偵察指令後放置 PowerView<br/>
+* PID 9060 appeared 3 seconds after the reverse shell and ran a <br/>hands-on-keyboard discovery sequence before dropping PowerView.<br/>PID 9060 於反向 Shell 建立 3 秒後出現，執行人工偵察指令後放置 PowerView<br/>
 * No process creation event exists for PID 9060, so its origin is inferred from timing.<br/>日誌中沒有 PID 9060 的程序建立事件，其來源係依時間關係推論<br/>
 <br />
 <br />
@@ -340,19 +363,19 @@ From 36 alerts, 16 were linked to the CEO's workstation and grouped into four ca
 
 | Time | Tactic (MITRE ATT&CK) | Technique (MITRE ATT&CK) | Activity |
 | --- | --- | --- | --- |
-| 11:16:33 | Initial Access | Phishing: Spearphishing Attachment<br/>網路釣魚：魚叉式釣魚附件 [[T1566.001](https://attack.mitre.org/techniques/T1566/001/)] | Phishing email delivered to the CEO<br/>釣魚郵件送達 CEO |
-| 11:36:40 | Execution | User Execution: Malicious File<br/>使用者執行：惡意檔案 [[T1204.002](https://attack.mitre.org/techniques/T1204/002/)]<br/>Masquerading: Double File Extension<br/>偽裝：雙重副檔名 [[T1036.007](https://attack.mitre.org/techniques/T1036/007/)] | Attachment opened in Outlook<br/>於 Outlook 開啟附件 |
-| 11:36:52 | Execution | Command and Scripting Interpreter: PowerShell<br/>命令與腳本直譯器：PowerShell [[T1059.001](https://attack.mitre.org/techniques/T1059/001/)]<br/>Ingress Tool Transfer<br/>輸入工具傳輸 [[T1105](https://attack.mitre.org/techniques/T1105/)] | LNK launched PowerShell and powercat reverse shell<br/>LNK 啟動 PowerShell 與 powercat 反向 Shell |
-| 11:36:55 | Command and Control | Protocol Tunneling<br/>協定通道 [[T1572](https://attack.mitre.org/techniques/T1572/)] | Reverse shell connected to 2.tcp.ngrok.io:19282<br/>反向 Shell 連線至 2.tcp.ngrok.io:19282 |
-| 11:37:08 | Discovery | System Information Discovery<br/>系統資訊探索 [[T1082](https://attack.mitre.org/techniques/T1082/)]<br/>System Owner/User Discovery<br/>系統擁有者/使用者探索 [[T1033](https://attack.mitre.org/techniques/T1033/)]<br/>Account Discovery: Local Account<br/>帳號探索：本機帳號 [[T1087.001](https://attack.mitre.org/techniques/T1087/001/)]<br/>Permission Groups Discovery: Local Groups<br/>權限群組探索：本機群組 [[T1069.001](https://attack.mitre.org/techniques/T1069/001/)] | Host discovery commands (PID 9060)<br/>主機偵察指令 (PID 9060) |
-| 11:38:03 | Command and Control | Ingress Tool Transfer<br/>輸入工具傳輸 [[T1105](https://attack.mitre.org/techniques/T1105/)] | PowerView.ps1 dropped<br/>放置 PowerView.ps1 |
-| 11:38:16 | Execution | Command and Scripting Interpreter: PowerShell<br/>命令與腳本直譯器：PowerShell [[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] | ExecutionPolicy Bypass session started (PID 3728)<br/>啟動繞過執行原則的工作階段 (PID 3728) |
-| 11:38:52 | Discovery | Remote System Discovery<br/>遠端系統探索 [[T1018](https://attack.mitre.org/techniques/T1018/)] | LDAP domain computer enumeration<br/>LDAP 網域電腦列舉 |
-| 11:39:58 | Collection | Data from Network Shared Drive<br/>從網路共用磁碟收集資料 [[T1039](https://attack.mitre.org/techniques/T1039/)] | FILESRV-01 financial records share mapped<br/>掛載 FILESRV-01 財務紀錄共用資料夾 |
-| 11:40:45 | Collection | Data Staged: Local Data Staging<br/>資料暫存：本機資料暫存 [[T1074.001](https://attack.mitre.org/techniques/T1074/001/)] | Files copied to the staging folder<br/>檔案複製至暫存資料夾 |
-| 11:40:56 | Defense Evasion | Indicator Removal: Network Share Connection Removal<br/>移除指標：移除網路共用連線 [[T1070.005](https://attack.mitre.org/techniques/T1070/005/)] | Share connection removed<br/>移除共用資料夾連線 |
-| 11:41:14 | Collection | Archive Collected Data<br/>封存收集的資料 [[T1560](https://attack.mitre.org/techniques/T1560/)] | exfilt8me.zip created<br/>建立 exfilt8me.zip |
-| 11:41:43 | Exfiltration | Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol<br/>透過替代協定外洩：透過未加密的非 C2 協定外洩 [[T1048.003](https://attack.mitre.org/techniques/T1048/003/)]<br/>Data Encoding: Standard Encoding<br/>資料編碼：標準編碼 [[T1132.001](https://attack.mitre.org/techniques/T1132/001/)]<br/>Data Transfer Size Limits<br/>資料傳輸大小限制 [[T1030](https://attack.mitre.org/techniques/T1030/)] | DNS exfiltration to haz4rdw4re.io<br/>透過 DNS 外洩至 haz4rdw4re.io |
+| 11:16:33 | Initial Access | Phishing: Spearphishing Attachment<br/>[[T1566.001](https://attack.mitre.org/techniques/T1566/001/)] 網路釣魚：魚叉式釣魚附件 | Phishing email delivered to the CEO<br/>釣魚郵件送達 CEO |
+| 11:36:40 | Execution | User Execution: Malicious File<br/>[[T1204.002](https://attack.mitre.org/techniques/T1204/002/)] 使用者執行：惡意檔案<br/>Masquerading: Double File Extension<br/>[[T1036.007](https://attack.mitre.org/techniques/T1036/007/)] 偽裝：雙重副檔名 | Attachment opened in Outlook<br/>於 Outlook 開啟附件 |
+| 11:36:52 | Execution | Command and Scripting Interpreter: PowerShell<br/>[[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] 命令與腳本直譯器：PowerShell<br/>Ingress Tool Transfer<br/>[[T1105](https://attack.mitre.org/techniques/T1105/)] 輸入工具傳輸 | LNK launched PowerShell and powercat reverse shell<br/>LNK 啟動 PowerShell 與 powercat 反向 Shell |
+| 11:36:55 | Command and Control | Protocol Tunneling<br/>[[T1572](https://attack.mitre.org/techniques/T1572/)] 協定通道 | Reverse shell connected to 2.tcp.ngrok.io:19282<br/>反向 Shell 連線至 2.tcp.ngrok.io:19282 |
+| 11:37:08 | Discovery | System Information Discovery<br/>[[T1082](https://attack.mitre.org/techniques/T1082/)] 系統資訊探索<br/>System Owner/User Discovery<br/>[[T1033](https://attack.mitre.org/techniques/T1033/)] 系統擁有者/使用者探索<br/>Account Discovery: Local Account<br/>[[T1087.001](https://attack.mitre.org/techniques/T1087/001/)] 帳號探索：本機帳號<br/>Permission Groups Discovery: Local Groups<br/>[[T1069.001](https://attack.mitre.org/techniques/T1069/001/)] 權限群組探索：本機群組 | Host discovery commands (PID 9060)<br/>主機偵察指令 (PID 9060) |
+| 11:38:03 | Command and Control | Ingress Tool Transfer<br/>[[T1105](https://attack.mitre.org/techniques/T1105/)] 輸入工具傳輸 | PowerView.ps1 dropped<br/>放置 PowerView.ps1 |
+| 11:38:16 | Execution | Command and Scripting Interpreter: PowerShell<br/>[[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] 命令與腳本直譯器：PowerShell | ExecutionPolicy Bypass session started (PID 3728)<br/>啟動繞過執行原則的工作階段 (PID 3728) |
+| 11:38:52 | Discovery | Remote System Discovery<br/>[[T1018](https://attack.mitre.org/techniques/T1018/)] 遠端系統探索 | LDAP domain computer enumeration<br/>LDAP 網域電腦列舉 |
+| 11:39:58 | Collection | Data from Network Shared Drive<br/>[[T1039](https://attack.mitre.org/techniques/T1039/)] 從網路共用磁碟收集資料 | FILESRV-01 financial records share mapped<br/>掛載 FILESRV-01 財務紀錄共用資料夾 |
+| 11:40:45 | Collection | Data Staged: Local Data Staging<br/>[[T1074.001](https://attack.mitre.org/techniques/T1074/001/)] 資料暫存：本機資料暫存 | Files copied to the staging folder<br/>檔案複製至暫存資料夾 |
+| 11:40:56 | Defense Evasion | Indicator Removal: Network Share Connection Removal<br/>[[T1070.005](https://attack.mitre.org/techniques/T1070/005/)] 移除指標：移除網路共用連線 | Share connection removed<br/>移除共用資料夾連線 |
+| 11:41:14 | Collection | Archive Collected Data<br/>[[T1560](https://attack.mitre.org/techniques/T1560/)] 封存收集的資料 | exfilt8me.zip created<br/>建立 exfilt8me.zip |
+| 11:41:43 | Exfiltration | Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol<br/>[[T1048.003](https://attack.mitre.org/techniques/T1048/003/)] 透過替代協定外洩：透過未加密的非 C2 協定外洩<br/>Data Encoding: Standard Encoding<br/>[[T1132.001](https://attack.mitre.org/techniques/T1132/001/)] 資料編碼：標準編碼<br/>Data Transfer Size Limits<br/>[[T1030](https://attack.mitre.org/techniques/T1030/)] 資料傳輸大小限制 | DNS exfiltration to haz4rdw4re.io<br/>透過 DNS 外洩至 haz4rdw4re.io |
 | 11:42:08 | - | - | PowerShell process terminated via Stop-Process<br/>以 Stop-Process 終止 PowerShell 程序 |
 
 <br/>
@@ -370,6 +393,38 @@ Overall, this project strengthened practical skills in alert triage, multi-sourc
 
 ---------
 
+<h2>Recommended Actions｜建議措施</h2>
+
+The following actions were recommended in the case reports and were not executed within the simulator. Each row starts from the attacker technique or gap observed, maps it to the relevant ISO/IEC 27001:2022 Annex A control, and then states the recommended action. The scenario did not provide the organisation's ISMS or Statement of Applicability, so the mapping identifies relevant controls rather than conformity findings.
+
+以下措施為案例報告中提出的建議，並未在模擬環境中實際執行。每一列從觀察到的攻擊技術或缺口出發，對照相關的 ISO/IEC 27001:2022 附錄 A 控制措施，再列出建議採取的行動。由於本情境未提供組織的資訊安全管理系統 (ISMS) 或適用性聲明 (SoA)，此對照僅指出相關控制措施，而非符合性稽核結論。
+
+<br/>
+
+| Phase | Addresses | ISO/IEC 27001:2022 Annex A | Action |
+| --- | --- | --- | --- |
+| Containment<br/>遏制 | Protocol Tunneling<br/>[[T1572](https://attack.mitre.org/techniques/T1572/)] 協定通道 | Response to information security incidents<br/>[A.5.26] 資訊安全事故之回應 | Isolate win-3450 from the network<br/>將 win-3450 隔離於網路之外 |
+| Containment<br/>遏制 | Phishing: Spearphishing Attachment<br/>[[T1566.001](https://attack.mitre.org/techniques/T1566/001/)] 網路釣魚：魚叉式釣魚附件 | Response to information security incidents<br/>[A.5.26] 資訊安全事故之回應 | Purge the phishing email from the CEO's mailbox and search for other recipients<br/>從 CEO 信箱清除釣魚郵件，並搜尋是否有其他收件者 |
+| Containment<br/>遏制 | Exfiltration Over Unencrypted Non-C2 Protocol<br/>[[T1048.003](https://attack.mitre.org/techniques/T1048/003/)] 透過未加密的非 C2 協定外洩 | Networks security<br/>[A.8.20] 網路安全 | Block haz4rdw4re.io and the ngrok endpoint at DNS and firewall<br/>於 DNS 與防火牆封鎖 haz4rdw4re.io 與 ngrok 端點 |
+| Containment<br/>遏制 | Attacker sessions ran in the CEO's user context<br/>攻擊者工作階段以 CEO 的使用者身分執行 | Authentication information<br/>[A.5.17] 鑑別資訊 | Reset the CEO's credentials and revoke active sessions<br/>重設 CEO 帳號憑證並撤銷有效的登入工作階段 |
+| Containment<br/>遏制 | No process creation events for attacker sessions and no network logs<br/>攻擊者工作階段無程序建立事件，且無網路日誌 | Collection of evidence<br/>[A.5.28] 證據之蒐集 | Preserve memory and disk evidence before cleanup<br/>清除前先保全記憶體與磁碟證據 |
+| Eradication<br/>根除 | Data Staged: Local Data Staging<br/>[[T1074.001](https://attack.mitre.org/techniques/T1074/001/)] 資料暫存：本機資料暫存 | Response to information security incidents<br/>[A.5.26] 資訊安全事故之回應 | Remove PowerView.ps1, the staging folder, and exfilt8me.zip<br/>移除 PowerView.ps1、暫存資料夾與 exfilt8me.zip |
+| Eradication<br/>根除 | Ingress Tool Transfer<br/>[[T1105](https://attack.mitre.org/techniques/T1105/)] 輸入工具傳輸 | Monitoring activities<br/>[A.8.16] 監視活動 | Hunt for the attachment hash, powercat download, and ngrok connections on other hosts<br/>於其他主機搜尋相同附件雜湊值、powercat 下載與 ngrok 連線 |
+| Recovery<br/>復原 | Command and Scripting Interpreter: PowerShell<br/>[[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] 命令與腳本直譯器：PowerShell | Configuration management<br/>[A.8.9] 組態管理 | Rebuild win-3450 from a known-good image<br/>以已知安全的映像檔重建 win-3450 |
+| Recovery<br/>復原 | Data from Network Shared Drive<br/>[[T1039](https://attack.mitre.org/techniques/T1039/)] 從網路共用磁碟收集資料 | Privacy and protection of PII<br/>[A.5.34] 隱私及個人可識別資訊之保護 | Assess the exposed financial records with finance and legal teams, including breach notification obligations<br/>與財務及法務團隊評估外洩的財務紀錄，包括資料外洩通報義務 |
+| Hardening<br/>強化 | Masquerading: Double File Extension<br/>[[T1036.007](https://attack.mitre.org/techniques/T1036/007/)] 偽裝：雙重副檔名 | Protection against malware<br/>[A.8.7] 防範惡意軟體 | Block LNK files in email attachments, including inside archives<br/>封鎖郵件附件中的 LNK 檔案，包括壓縮檔內的檔案 |
+| Hardening<br/>強化 | Remote System Discovery<br/>[[T1018](https://attack.mitre.org/techniques/T1018/)] 遠端系統探索 | Installation of software on operational systems<br/>[A.8.19] 運作中系統之軟體安裝 | Enforce application control and PowerShell Constrained Language Mode<br/>落實應用程式控制與 PowerShell 受限語言模式 |
+| Hardening<br/>強化 | Data from Network Shared Drive<br/>[[T1039](https://attack.mitre.org/techniques/T1039/)] 從網路共用磁碟收集資料 | Information access restriction<br/>[A.8.3] 資訊存取限制 | Review access to the financial records share and alert on bulk copying<br/>檢視財務紀錄共用資料夾的存取權限，並針對大量複製發出警報 |
+| Hardening<br/>強化 | Data Encoding: Standard Encoding<br/>[[T1132.001](https://attack.mitre.org/techniques/T1132/001/)] 資料編碼：標準編碼 | Data leakage prevention<br/>[A.8.12] 資料洩露預防 | Restrict outbound DNS to internal resolvers and detect encoded subdomains<br/>將對外 DNS 限制為內部解析器，並偵測經編碼的子網域 |
+| Logging Gap<br/>日誌缺口 | Connection, DNS, and share access not observable<br/>無法觀察連線、DNS 與共用資料夾存取 | Logging<br/>[A.8.15] 日誌記錄 | Collect firewall, DNS, and file server logs in the SIEM<br/>將防火牆、DNS 與檔案伺服器日誌納入 SIEM |
+| Logging Gap<br/>日誌缺口 | Sysmon captured 10 of 18 DNS queries; PID stored in two formats<br/>Sysmon 僅捕捉 18 次 DNS 查詢中的 10 次；PID 以兩種格式儲存 | Logging<br/>[A.8.15] 日誌記錄 | Review Sysmon DNS coverage and normalise process ID fields<br/>檢視 Sysmon 的 DNS 記錄範圍，並統一程序 ID 欄位格式 |
+| Lessons Learned<br/>事後檢討 | Phishing email delivered without quarantine<br/>釣魚郵件未經隔離即送達 | Learning from information security incidents<br/>[A.5.27] 由資訊安全事故中學習 | Review why the email gateway did not quarantine the attachment<br/>檢討郵件閘道未隔離該附件的原因 |
+
+<br/>
+<br/>
+
+---------
+
 <h2>Security Insight｜安全洞察</h2>
 
 A complete attack chain can unfold within minutes behind a queue of low-severity alerts. Effective investigation depends on correlating multiple data sources, recognising the limits of each source, and turning findings into improvements in detection and response.
@@ -378,7 +433,7 @@ A complete attack chain can unfold within minutes behind a queue of low-severity
 
 <br/>
 
-[Alert Severity Should Reflect Context (警報嚴重度應反映情境)]
+<b>Alert Severity Should Reflect Context (警報嚴重度應反映情境)</b>
 
 Alert 1005 was rated Low, the same as the spam alerts around it, even though it was the only external email with an attachment and was sent to the CEO. Raising severity for attachments sent to executives would have moved it to the top of the queue.
 
@@ -386,7 +441,7 @@ Alert 1005 與周圍的垃圾郵件警報同樣被評為 Low，但它是唯一�
 
 <br/>
 
-[Legitimate Business Practices Can Aid Phishing (正常業務習慣可能助長釣魚)]
+<b>Legitimate Business Practices Can Aid Phishing (正常業務習慣可能助長釣魚)</b>
 
 In my previous role, I learned that many banks send statements and invoices as compressed attachments, often protected with a password. This habit makes invoice-themed ZIP files like the one in this scenario look routine to recipients. Some email security tools can open protected archives using a password found in the message body, but passwords agreed in advance, such as those based on personal information, are not included in the email, leaving the contents uninspected. Flagging or quarantining password-protected archives from external senders, and encouraging secure portals for sensitive documents, can reduce this risk.
 
@@ -394,7 +449,7 @@ In my previous role, I learned that many banks send statements and invoices as c
 
 <br/>
 
-[Post-Delivery Remediation and Users as a Line of Defence (投遞後清除與使用者防線)]
+<b>Post-Delivery Remediation and Users as a Line of Defence (投遞後清除與使用者防線)</b>
 
 The phishing email reached the mailbox without being quarantined, and Alert 1005 was raised about 20 minutes before the attachment was opened. This reminded me of a time I had practised deploying Proofpoint CLEAR (Closed-Loop Email Analysis and Response) in a non-production environment. CLEAR allows employees to report suspicious emails through PhishAlarm, and once Proofpoint analyses and confirms the threat, it automatically retracts the phishing email. I did not fully understand its value at the time, but this scenario made it clear. If this had not been a whaling attack against a single recipient, but a phishing email sent to many employees, a report from any one recipient could have removed the threat from every mailbox, potentially stopping it before it was ever executed and turning users from a human risk into part of the defence.
 
@@ -402,7 +457,7 @@ The phishing email reached the mailbox without being quarantined, and Alert 1005
 
 <br/>
 
-[A Single Data Source Underestimates the Impact (單一資料來源會低估影響範圍)]
+<b>A Single Data Source Underestimates the Impact (單一資料來源會低估影響範圍)</b>
 
 Sysmon and the alerts showed 10 DNS queries, while PowerShell logs showed 18. PowerShell logs also confirmed the reverse shell connection, revealed the origin of the attacker's second session, and preserved the chunk order needed to rebuild the exfiltrated archive.
 
@@ -410,7 +465,7 @@ Sysmon 與警報顯示 10 次 DNS 查詢，PowerShell 日誌則顯示 18 次。P
 
 <br/>
 
-[Clean Reputation Does Not Mean Benign (信譽良好不代表無害)]
+<b>Clean Reputation Does Not Mean Benign (信譽良好不代表無害)</b>
 
 Every network indicator returned CLEAN in TryDetectThis, yet each was tied to confirmed malicious behaviour. In contrast to the previous project, where observed telemetry revealed a malicious IP behind a clean one, here the attacker relied on legitimate services such as GitHub and ngrok to avoid reputation-based detection.
 
@@ -418,7 +473,7 @@ Every network indicator returned CLEAN in TryDetectThis, yet each was tied to co
 
 <br/>
 
-[Data Quality Can Hide Evidence (資料品質可能隱藏證據)]
+<b>Data Quality Can Hide Evidence (資料品質可能隱藏證據)</b>
 
 The same parent PID appeared as both "3728" and "3,728", and an exact-match query silently missed the Robocopy event. Identical timestamps also prevented ordering events from Sysmon alone. Validating results against the alerts helped expose both issues.
 
@@ -426,7 +481,7 @@ The same parent PID appeared as both "3728" and "3,728", and an exact-match quer
 
 <br/>
 
-[Evidence Boundaries (證據邊界)]
+<b>Evidence Boundaries (證據邊界)</b>
 
 No firewall, DNS, or file server logs were available, and the attacker's PowerShell sessions had no process creation events. Conclusions about these points were based on timing and PowerShell logs and are stated as inferences rather than confirmed facts.
 
@@ -446,5 +501,6 @@ No firewall, DNS, or file server logs were available, and the attacker's PowerSh
 - <b>[GitHub] [powercat](https://github.com/besimorhino/powercat)<br/>
 - <b>[GitHub] [PowerSploit (PowerView)](https://github.com/PowerShellMafia/PowerSploit)<br/>
 - <b>[Proofpoint] [Threat Response Auto-Pull and CLEAR](https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull)<br/>
+- <b>[ISO] [ISO/IEC 27001:2022 Information security management systems](https://www.iso.org/standard/27001)<br/>
 - <b>[Previous Project] [SOC101 - SOC Alert Triage & Phishing Investigation Using Elastic SIEM](https://github.com/AlmostNeverDone/SOC101)<br/>
 <br/>
