@@ -199,7 +199,7 @@ Beyond identifying malicious activity, the project focuses on evidence-based cor
 <img src="https://i.imgur.com/noSlYpe.jpeg" height="80%" width="80%" alt="Initial SOC Alert Queue 1017-1000"/>
 <br />
 * 36 alerts, mostly Low-severity noise from broad rules.<br/>36 筆警報，多數為涵蓋範圍較廣的規則所產生的 Low 嚴重度雜訊<br/>
-* All High and Medium alerts came from win-3450 (CEO); <br/>Low alerts 1005 and 1020 were also included for their specific rule names.<br/>所有 High 與 Medium 警報皆來自 win-3450 (CEO)；<br/>嚴重度 Low 的 1005 與 1020 因規則名稱具體而一併納入<br/>
+* All High and Medium alerts came from win-3450 (CEO); Low alerts 1005 and 1020 were also included for their specific rule names.<br/>所有 High 與 Medium 警報皆來自 win-3450 (CEO)；Low 嚴重度的 1005 與 1020 因規則名稱具體而一併納入<br/>
 <br />
 <br />
 <b>Case A: Alert 1005 - Invoice-Themed Phishing Attachment<br/> (Case A：發票主題釣魚附件)</b><br/>
@@ -278,7 +278,7 @@ Beyond identifying malicious activity, the project focuses on evidence-based cor
 <b>Case B1-Host Discovery via Attacker PowerShell Session<br/> (攻擊者 PowerShell 工作階段之主機偵察)</b><br/>
 <img src="https://i.imgur.com/MWblfS8.jpeg" height="80%" width="80%" alt="Host Discovery via Attacker PowerShell Session"/>
 <br />
-* PID 9060 appeared 3 seconds after the reverse shell and ran a <br/>hands-on-keyboard discovery sequence before dropping PowerView.<br/>PID 9060 於反向 Shell 建立 3 秒後出現，執行人工偵察指令後放置 PowerView<br/>
+* PID 9060 appeared 3 seconds after the reverse shell and ran a hands-on-keyboard discovery sequence before dropping PowerView.<br/>PID 9060 於反向 Shell 建立 3 秒後出現，執行人工偵察指令後放置 PowerView<br/>
 * No process creation event exists for PID 9060, so its origin is inferred from timing.<br/>日誌中沒有 PID 9060 的程序建立事件，其來源係依時間關係推論<br/>
 <br />
 <br />
@@ -410,10 +410,11 @@ The following actions were recommended in the case reports and were not executed
 | Containment<br/>遏制 | No process creation events for attacker sessions and no network logs<br/>攻擊者工作階段無程序建立事件，且無網路日誌 | Collection of evidence<br/>[A.5.28] 證據之蒐集 | Preserve memory and disk evidence before cleanup<br/>清除前先保全記憶體與磁碟證據 |
 | Eradication<br/>根除 | Data Staged: Local Data Staging<br/>[[T1074.001](https://attack.mitre.org/techniques/T1074/001/)] 資料暫存：本機資料暫存 | Response to information security incidents<br/>[A.5.26] 資訊安全事故之回應 | Remove PowerView.ps1, the staging folder, and exfilt8me.zip<br/>移除 PowerView.ps1、暫存資料夾與 exfilt8me.zip |
 | Eradication<br/>根除 | Ingress Tool Transfer<br/>[[T1105](https://attack.mitre.org/techniques/T1105/)] 輸入工具傳輸 | Monitoring activities<br/>[A.8.16] 監視活動 | Hunt for the attachment hash, powercat download, and ngrok connections on other hosts<br/>於其他主機搜尋相同附件雜湊值、powercat 下載與 ngrok 連線 |
-| Recovery<br/>復原 | Command and Scripting Interpreter: PowerShell<br/>[[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] 命令與腳本直譯器：PowerShell | Configuration management<br/>[A.8.9] 組態管理 | Rebuild win-3450 from a known-good image<br/>以已知安全的映像檔重建 win-3450 |
+| Recovery<br/>復原 | Full interactive attacker control of the host<br/>攻擊者取得主機的完整互動控制 | Configuration management<br/>[A.8.9] 組態管理 | Rebuild win-3450 from a known-good image<br/>以已知安全的映像檔重建 win-3450 |
 | Recovery<br/>復原 | Data from Network Shared Drive<br/>[[T1039](https://attack.mitre.org/techniques/T1039/)] 從網路共用磁碟收集資料 | Privacy and protection of PII<br/>[A.5.34] 隱私及個人可識別資訊之保護 | Assess the exposed financial records with finance and legal teams, including breach notification obligations<br/>與財務及法務團隊評估外洩的財務紀錄，包括資料外洩通報義務 |
 | Hardening<br/>強化 | Masquerading: Double File Extension<br/>[[T1036.007](https://attack.mitre.org/techniques/T1036/007/)] 偽裝：雙重副檔名 | Protection against malware<br/>[A.8.7] 防範惡意軟體 | Block LNK files in email attachments, including inside archives<br/>封鎖郵件附件中的 LNK 檔案，包括壓縮檔內的檔案 |
-| Hardening<br/>強化 | Remote System Discovery<br/>[[T1018](https://attack.mitre.org/techniques/T1018/)] 遠端系統探索 | Installation of software on operational systems<br/>[A.8.19] 運作中系統之軟體安裝 | Enforce application control and PowerShell Constrained Language Mode<br/>落實應用程式控制與 PowerShell 受限語言模式 |
+| Hardening<br/>強化 | Command and Scripting Interpreter: PowerShell<br/>[[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] 命令與腳本直譯器：PowerShell | Use of privileged utility programs<br/>[A.8.18] 特權公用程式之使用 | Restrict PowerShell for non-administrative users through application control and Constrained Language Mode<br/>透過應用程式控制與受限語言模式，限制非管理者使用 PowerShell |
+| Hardening<br/>強化 | Command and Scripting Interpreter: PowerShell<br/>[[T1059.001](https://attack.mitre.org/techniques/T1059/001/)] 命令與腳本直譯器：PowerShell | Monitoring activities<br/>[A.8.16] 監視活動 | Alert on interactive PowerShell launched in user context on executive endpoints<br/>針對高階主管端點上以使用者身分啟動的互動式 PowerShell 發出警報 |
 | Hardening<br/>強化 | Data from Network Shared Drive<br/>[[T1039](https://attack.mitre.org/techniques/T1039/)] 從網路共用磁碟收集資料 | Information access restriction<br/>[A.8.3] 資訊存取限制 | Review access to the financial records share and alert on bulk copying<br/>檢視財務紀錄共用資料夾的存取權限，並針對大量複製發出警報 |
 | Hardening<br/>強化 | Data Encoding: Standard Encoding<br/>[[T1132.001](https://attack.mitre.org/techniques/T1132/001/)] 資料編碼：標準編碼 | Data leakage prevention<br/>[A.8.12] 資料洩露預防 | Restrict outbound DNS to internal resolvers and detect encoded subdomains<br/>將對外 DNS 限制為內部解析器，並偵測經編碼的子網域 |
 | Logging Gap<br/>日誌缺口 | Connection, DNS, and share access not observable<br/>無法觀察連線、DNS 與共用資料夾存取 | Logging<br/>[A.8.15] 日誌記錄 | Collect firewall, DNS, and file server logs in the SIEM<br/>將防火牆、DNS 與檔案伺服器日誌納入 SIEM |
